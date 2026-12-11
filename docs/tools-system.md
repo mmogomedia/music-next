@@ -57,10 +57,14 @@ Adding a new tool requires **one registry entry** and **two components**. No mig
 
 ### Registered Tools (initial)
 
-| Slug                | Name                   | Category  |
-| ------------------- | ---------------------- | --------- |
-| `split-sheet`       | Split Sheet Calculator | royalties |
-| `revenue-predictor` | Revenue Predictor      | finance   |
+| Slug                | Name                                | Category  |
+| ------------------- | ----------------------------------- | --------- |
+| `split-sheet`       | Split Sheet Calculator              | royalties |
+| `revenue-predictor` | Revenue Predictor                   | finance   |
+| `capasso-unclaimed` | CAPASSO Unclaimed Royalties Checker | royalties |
+
+The CAPASSO checker is the one tool backed by data an admin uploads; see
+[capasso-unclaimed-checker.md](./capasso-unclaimed-checker.md).
 
 ---
 

@@ -12,6 +12,12 @@ const toolMap = {
       loading: () => <ToolSkeleton />,
     }
   ),
+  'capasso-unclaimed': dynamic(
+    () => import('./capasso-unclaimed/CapassoUnclaimedTool'),
+    {
+      loading: () => <ToolSkeleton />,
+    }
+  ),
 };
 
 function ToolSkeleton() {

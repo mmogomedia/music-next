@@ -95,6 +95,10 @@ model User {
   conversationEntities   ConversationEntity[]
   memoryProfile          UserMemoryProfile?
 
+  // CAPASSO unclaimed-royalties checker
+  capassoReleasesUploaded CapassoRelease[]  @relation("CapassoReleaseUploadedBy")
+  capassoWatchlist        CapassoWatchlist?
+
   @@map("users")
 }
 
@@ -1863,4 +1867,96 @@ model McpAuditLog {
 
   @@index([clientId, at])
   @@map("mcp_audit_logs")
+}
+
+// ── CAPASSO unclaimed royalties ───────────────────────────────────────────────
+
+/// One CAPASSO publication of unmatched works: the ONI TOP 80K list and the
+/// No Info Broadcast list it emails members before a distribution. Rows are
+/// written while DRAFT and never change once PUBLISHED; the search reads only
+/// the newest PUBLISHED release. The raw spreadsheets are never stored.
+model CapassoRelease {
+  id                String               @id @default(cuid())
+  /// e.g. "December 2026"
+  label             String
+  /// e.g. "March 2027 distribution"
+  distributionLabel String               @default("")
+  /// Last day a member may notify CAPASSO of a claim for this release.
+  cutoffDate        DateTime             @db.Date
+  status            CapassoReleaseStatus @default(DRAFT)
+  oniCount          Int                  @default(0)
+  broadcastCount    Int                  @default(0)
+  uploadedById      String?
+  publishedAt       DateTime?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  uploadedBy User?         @relation("CapassoReleaseUploadedBy", fields: [uploadedById], references: [id], onDelete: SetNull)
+  works      CapassoWork[]
+
+  @@index([status, publishedAt])
+  @@map("capasso_releases")
+}
+
+enum CapassoReleaseStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CapassoList {
+  ONI_TOP80K
+  BROADCAST_NO_INFO
+}
+
+/// One line of a CAPASSO list. Columns not on a list stay null.
+model CapassoWork {
+  id                String      @id @default(cuid())
+  releaseId         String
+  list              CapassoList
+  /// Ranking (ONI TOP 80K only)
+  rank              Int?
+  /// ONI_CODE (ONI TOP 80K); the broadcast list's WORK CODE, when it is not "NO INFO"
+  oniCode           String?
+  title             String
+  /// True when Excel had turned the title into a date or time and it was rebuilt
+  titleFromDate     Boolean     @default(false)
+  subtitle          String?
+  /// Performer (ONI) or ARTIST/COMPOSERS (broadcast)
+  performer         String?
+  writers           String?
+  isrc              String?
+  /// First_Informed_Date (ONI TOP 80K)
+  firstInformedDate DateTime?   @db.Date
+  /// Broadcast list only
+  broadcastDate     DateTime?   @db.Date
+  tapeNumber        String?
+  channel           String?
+  period            String?
+  publishers        String?
+  durationSeconds   Int?
+  sheetName         String?
+  createdAt         DateTime    @default(now())
+
+  release CapassoRelease @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+
+  @@index([releaseId, list])
+  @@index([isrc])
+  @@map("capasso_works")
+}
+
+/// What an artist saved to re-check each new release: stage and legal names,
+/// co-writers, titles, ISRCs.
+model CapassoWatchlist {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  terms                String[]  @default([])
+  lastCheckedReleaseId String?
+  lastCheckedAt        DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("capasso_watchlists")
 }

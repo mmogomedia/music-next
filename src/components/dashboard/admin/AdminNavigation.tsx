@@ -11,6 +11,7 @@ import {
   DocumentTextIcon,
   BoltIcon,
   AdjustmentsHorizontalIcon,
+  BanknotesIcon,
 } from '@heroicons/react/24/outline';
 import {
   UserGroupIcon as UserGroupSolidIcon,
@@ -23,6 +24,7 @@ import {
   DocumentTextIcon as DocumentTextSolidIcon,
   BoltIcon as BoltSolidIcon,
   AdjustmentsHorizontalIcon as AdjustmentsHorizontalSolidIcon,
+  BanknotesIcon as BanknotesSolidIcon,
 } from '@heroicons/react/24/solid';
 import UserDetailsFooter from '@/components/layout/UserDetailsFooter';
 import FSideNav, { FSideNavGroup } from '@/components/ui/FSideNav';
@@ -77,6 +79,13 @@ const GROUPS: FSideNavGroup[] = [
         href: '/admin/dashboard/genres',
         icon: TagIcon,
         activeIcon: TagSolidIcon,
+      },
+      {
+        id: 'capasso',
+        label: 'CAPASSO Lists',
+        href: '/admin/dashboard/capasso',
+        icon: BanknotesIcon,
+        activeIcon: BanknotesSolidIcon,
       },
     ],
   },
