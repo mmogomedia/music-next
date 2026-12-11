@@ -25,6 +25,7 @@
  *
  *  split-sheet       ScaleIcon        royalty fairness
  *  revenue-predictor BanknotesIcon    streaming earnings
+ *  capasso-unclaimed BanknotesIcon    money CAPASSO is holding for you
  *
  *  When adding a new tool choose the icon that best represents the *action*
  *  the tool performs, not just its category. Document your choice here.
@@ -106,6 +107,22 @@ export const TOOLS: ToolDefinition[] = [
       'Covers 5 major streaming platforms',
       'Real-time ZAR + USD estimates',
       'Platform-by-platform breakdown',
+    ],
+    fullscreen: true,
+  },
+  {
+    slug: 'capasso-unclaimed',
+    name: 'CAPASSO Unclaimed Royalties Checker',
+    tagline: 'Find songs CAPASSO is holding money for',
+    description:
+      'Search the latest CAPASSO lists of works it collected royalties for but could not match to a member. Look up your stage name, legal name, co-writers, song titles or ISRCs, and see the cut-off date and how to claim before the money goes to other members.',
+    category: 'royalties',
+    gradient: 'from-amber-500 to-orange-600',
+    iconKey: 'banknotes', // banknotes = royalties waiting to be claimed
+    features: [
+      'Searches the ONI TOP 80K and No Info Broadcast lists',
+      'Forgiving matching: misspellings, legal names, co-writers, ISRCs',
+      'Save your names and re-check each new list',
     ],
     fullscreen: true,
   },
